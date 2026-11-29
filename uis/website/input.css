@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ember: #e45b27;
+  --color-ember-dark: #a83c16;
+  --color-charcoal: #17130f;
+  --color-cream: #fbf6ed;
+  --color-mustard: #f3bd4d;
+  --font-display: Georgia, serif;
+}

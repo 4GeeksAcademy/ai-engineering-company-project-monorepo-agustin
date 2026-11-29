@@ -54,7 +54,6 @@
     // The reset event fires before native controls are cleared; clear custom UI now.
     errorSummary.classList.add('hidden');
     errorSummary.textContent = '';
-    successMessage.classList.add('hidden');
     Object.keys(fields).forEach((key) => showFieldError(key, ''));
   });
 
