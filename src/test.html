@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasaland — Domain Models Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ember: '#e45b27', charcoal: '#17130f', cream: '#fbf6ed', mustard: '#f3bd4d' },
+          fontFamily: { display: ['Georgia', 'serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream font-sans text-charcoal antialiased">
+
+
+  <header class="bg-charcoal text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+      <a class="flex items-center gap-3" href="#">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-ember text-lg font-black">B</span>
+        <span class="text-xl font-extrabold tracking-wide">BRASALAND</span>
+      </a>
+      <span class="text-sm font-semibold text-white/60">Domain Models Test Page</span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+
+    <h1 class="font-display text-4xl font-bold">Manual testing</h1>
+    <p class="mt-2 text-charcoal/60">Click any button to run the corresponding function against the sample data and see the result below.</p>
+
+
+    <div class="mt-8 rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+      <h2 class="font-display text-xl font-bold">Output</h2>
+      <pre id="output" class="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap rounded-xl bg-charcoal p-5 font-mono text-sm leading-relaxed text-green-300">Ready — click a button to run a test.</pre>
+    </div>
+
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+
+
+      <section class="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+        <h2 class="font-display text-lg font-bold text-ember">A. Collection Utilities</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button data-test="filterByGold"        class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">filterBy (Gold)</button>
+          <button data-test="filterByAvailable"   class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">filterBy (available)</button>
+          <button data-test="sortByPoints"        class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">sortBy (points ↓)</button>
+          <button data-test="sortByPrice"         class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">sortBy (price ↑)</button>
+          <button data-test="groupByCategory"     class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">groupBy (category)</button>
+          <button data-test="groupByCountry"      class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">groupBy (country)</button>
+        </div>
+      </section>
+
+
+      <section class="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+        <h2 class="font-display text-lg font-bold text-ember">B. Search Utilities</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button data-test="linearSearchFound"    class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">linearSearch (found)</button>
+          <button data-test="linearSearchMissing"  class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">linearSearch (missing)</button>
+          <button data-test="binarySearchFound"    class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">binarySearch (found)</button>
+          <button data-test="binarySearchMissing"  class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">binarySearch (missing)</button>
+        </div>
+      </section>
+
+
+      <section class="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+        <h2 class="font-display text-lg font-bold text-ember">C. Transformations &amp; Reports</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button data-test="reportTier"           class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Members per tier</button>
+          <button data-test="reportVisits"         class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Visits per location</button>
+          <button data-test="reportAvgSpend"       class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Avg spend per visit</button>
+          <button data-test="reportMonthlyPoints"  class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Monthly points</button>
+          <button data-test="reportPopular"        class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Popular items</button>
+          <button data-test="reportRevenue"        class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">Revenue per location</button>
+        </div>
+      </section>
+
+
+      <section class="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+        <h2 class="font-display text-lg font-bold text-ember">D. Validations</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button data-test="validateMemberValid"     class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">validateMember (valid)</button>
+          <button data-test="validateMemberInvalid"   class="rounded-xl border-2 border-red-600 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">validateMember (invalid)</button>
+          <button data-test="validateItemValid"       class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">validateMenuItem (valid)</button>
+          <button data-test="validateItemInvalid"     class="rounded-xl border-2 border-red-600 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">validateMenuItem (invalid)</button>
+          <button data-test="validateVisitValid"      class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">validateVisit (valid)</button>
+          <button data-test="validateVisitInvalid"    class="rounded-xl border-2 border-red-600 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">validateVisit (invalid)</button>
+          <button data-test="validateLocationValid"   class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">validateLocation (valid)</button>
+          <button data-test="validateLocationInvalid" class="rounded-xl border-2 border-red-600 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">validateLocation (invalid)</button>
+          <button data-test="validateLineValid"       class="rounded-xl bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-ember">validateOrderLine (valid)</button>
+          <button data-test="validateLineInvalid"     class="rounded-xl border-2 border-red-600 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">validateOrderLine (invalid)</button>
+        </div>
+      </section>
+
+    </div>
+
+    <p class="mt-8 text-center text-sm text-charcoal/40">Test page for the Brasaland domain models — data matches <code class="rounded bg-charcoal/5 px-1.5 py-0.5 font-mono">src/types/models.ts</code></p>
+  </main>
+
+  <script>
+
+    const sampleMembers = [
+      { id: 1, name: 'Ana María López',      email: 'ana.lopez@email.com',      phone: '+57 300 111 2233', join_date: new Date('2024-06-15'), points_balance: 1240, tier: 'Gold' },
+      { id: 2, name: 'Carlos Pérez',         email: 'carlos.perez@email.com',  phone: '+57 310 222 3344', join_date: new Date('2025-01-10'), points_balance: 320,  tier: 'Bronze' },
+      { id: 3, name: 'Megan Sullivan',       email: 'megan.sullivan@email.com', phone: '+1 305 555 0101', join_date: new Date('2023-11-20'), points_balance: 2890, tier: 'Platinum' },
+      { id: 4, name: 'David Ochoa',          email: 'david.ochoa@email.com',   phone: '+57 320 333 4455', join_date: new Date('2024-09-05'), points_balance: 785,  tier: 'Silver' },
+      { id: 5, name: 'Emily Torres',         email: 'emily.torres@email.com',  phone: '+1 786 555 0202', join_date: new Date('2025-03-01'), points_balance: 0,    tier: 'Bronze' },
+    ];
+
+    const sampleLocations = [
+      { id: 1, name: 'Brasaland Medellín Downtown', address: 'Carrera 43A # 10-25',  city: 'Medellín', state: 'Antioquia',      country: 'Colombia',     opening_date: new Date('2008-07-15'), is_active: true  },
+      { id: 2, name: 'Brasaland Bogotá Usaquén',    address: 'Calle 119 # 7-30',     city: 'Bogotá',    state: 'Cundinamarca',  country: 'Colombia',     opening_date: new Date('2012-03-20'), is_active: true  },
+      { id: 3, name: 'Brasaland Cali',              address: 'Av. 6N # 15-80',       city: 'Cali',      state: 'Valle del Cauca', country: 'Colombia',   opening_date: new Date('2015-11-01'), is_active: true  },
+      { id: 4, name: 'Brasaland Miami Brickell',    address: '1001 S Miami Ave',      city: 'Miami',     state: 'Florida',       country: 'United States', opening_date: new Date('2019-06-10'), is_active: true  },
+      { id: 5, name: 'Brasaland Orlando',           address: '7500 International Dr', city: 'Orlando',   state: 'Florida',       country: 'United States', opening_date: new Date('2021-09-25'), is_active: false },
+    ];
+
+    const sampleMenuItems = [
+      { id: 1, name: 'Bandeja Parrillera', category: 'Main',    price: 18.99, is_available: true  },
+      { id: 2, name: 'Chorizo Artesanal',  category: 'Starter', price: 7.50,  is_available: true  },
+      { id: 3, name: 'Arepa con Queso',    category: 'Side',    price: 4.25,  is_available: true  },
+      { id: 4, name: 'Limonada Natural',   category: 'Drink',   price: 3.50,  is_available: true  },
+      { id: 5, name: 'Flan Casero',        category: 'Dessert', price: 6.00,  is_available: true  },
+      { id: 6, name: 'Posta Cartagenera',  category: 'Main',    price: 22.00, is_available: true  },
+      { id: 7, name: 'Patacón con Hogao',  category: 'Starter', price: 5.50,  is_available: false },
+      { id: 8, name: 'Jugo de Maracuyá',   category: 'Drink',   price: 3.75,  is_available: true  },
+    ];
+
+    const sampleVisits = [
+      { id: 1, member_id: 1,  location_id: 1, visit_date: new Date('2026-11-20'), total_amount: 36.50, points_earned: 73  },
+      { id: 2, member_id: 1,  location_id: 1, visit_date: new Date('2026-12-01'), total_amount: 22.00, points_earned: 44  },
+      { id: 3, member_id: 2,  location_id: 2, visit_date: new Date('2026-11-25'), total_amount: 15.75, points_earned: 31  },
+      { id: 4, member_id: null, location_id: 4, visit_date: new Date('2026-11-28'), total_amount: 42.80, points_earned: 0   },
+      { id: 5, member_id: 3,  location_id: 4, visit_date: new Date('2026-12-05'), total_amount: 67.30, points_earned: 134 },
+      { id: 6, member_id: 4,  location_id: 3, visit_date: new Date('2026-11-15'), total_amount: 28.90, points_earned: 57  },
+      { id: 7, member_id: 5,  location_id: 4, visit_date: new Date('2026-11-10'), total_amount: 19.40, points_earned: 38  },
+    ];
+
+    const sampleOrderLines = [
+      { id: 1,  visit_id: 1, menu_item_id: 1, quantity: 1, unit_price: 18.99 },
+      { id: 2,  visit_id: 1, menu_item_id: 3, quantity: 2, unit_price: 4.25  },
+      { id: 3,  visit_id: 1, menu_item_id: 4, quantity: 1, unit_price: 3.50  },
+      { id: 4,  visit_id: 1, menu_item_id: 5, quantity: 1, unit_price: 6.00  },
+      { id: 5,  visit_id: 2, menu_item_id: 2, quantity: 2, unit_price: 7.50  },
+      { id: 6,  visit_id: 2, menu_item_id: 4, quantity: 1, unit_price: 3.50  },
+      { id: 7,  visit_id: 3, menu_item_id: 2, quantity: 1, unit_price: 7.50  },
+      { id: 8,  visit_id: 3, menu_item_id: 3, quantity: 1, unit_price: 4.25  },
+      { id: 9,  visit_id: 3, menu_item_id: 8, quantity: 2, unit_price: 3.75  },
+      { id: 10, visit_id: 4, menu_item_id: 1, quantity: 1, unit_price: 18.99 },
+      { id: 11, visit_id: 4, menu_item_id: 6, quantity: 1, unit_price: 22.00 },
+      { id: 12, visit_id: 5, menu_item_id: 6, quantity: 2, unit_price: 22.00 },
+      { id: 13, visit_id: 5, menu_item_id: 4, quantity: 2, unit_price: 3.50  },
+      { id: 14, visit_id: 5, menu_item_id: 5, quantity: 1, unit_price: 6.00  },
+      { id: 15, visit_id: 6, menu_item_id: 1, quantity: 1, unit_price: 18.99 },
+      { id: 16, visit_id: 6, menu_item_id: 8, quantity: 1, unit_price: 3.75  },
+      { id: 17, visit_id: 7, menu_item_id: 3, quantity: 2, unit_price: 4.25  },
+      { id: 18, visit_id: 7, menu_item_id: 4, quantity: 1, unit_price: 3.50  },
+    ];
+
+
+    function filterBy(collection, predicate) {
+      const result = [];
+      for (const item of collection) {
+        if (predicate(item)) result.push(item);
+      }
+      return result;
+    }
+
+    function sortBy(collection, keySelector, direction) {
+      const copy = [...collection];
+      copy.sort((a, b) => {
+        const ka = keySelector(a);
+        const kb = keySelector(b);
+        const cmp = ka < kb ? -1 : ka > kb ? 1 : 0;
+        return direction === 'desc' ? -cmp : cmp;
+      });
+      return copy;
+    }
+
+    function groupBy(collection, keySelector) {
+      const map = new Map();
+      for (const item of collection) {
+        const key = keySelector(item);
+        const group = map.get(key);
+        if (group === undefined) {
+          map.set(key, [item]);
+        } else {
+          group.push(item);
+        }
+      }
+      return map;
+    }
+
+    function linearSearch(collection, predicate) {
+      for (let i = 0; i < collection.length; i++) {
+        if (predicate(collection[i])) return i;
+      }
+      return -1;
+    }
+
+    function binarySearch(collection, key, keySelector) {
+      let left = 0;
+      let right = collection.length - 1;
+      while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+        const midKey = keySelector(collection[mid]);
+        if (midKey < key) left = mid + 1;
+        else if (midKey > key) right = mid - 1;
+        else return mid;
+      }
+      return -1;
+    }
+
+    function countByKey(collection, keySelector) {
+      const counts = new Map();
+      for (const item of collection) {
+        const key = keySelector(item);
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+      return counts;
+    }
+
+    function sumValues(collection, valueSelector) {
+      let total = 0;
+      for (const item of collection) total += valueSelector(item);
+      return total;
+    }
+
+    function averageValues(collection, valueSelector) {
+      if (collection.length === 0) return null;
+      return sumValues(collection, valueSelector) / collection.length;
+    }
+
+    function findMax(collection, valueSelector) {
+      if (collection.length === 0) return null;
+      let maxEl = collection[0];
+      let maxVal = valueSelector(maxEl);
+      for (let i = 1; i < collection.length; i++) {
+        const v = valueSelector(collection[i]);
+        if (v > maxVal) { maxVal = v; maxEl = collection[i]; }
+      }
+      return maxEl;
+    }
+
+    function findMin(collection, valueSelector) {
+      if (collection.length === 0) return null;
+      let minEl = collection[0];
+      let minVal = valueSelector(minEl);
+      for (let i = 1; i < collection.length; i++) {
+        const v = valueSelector(collection[i]);
+        if (v < minVal) { minVal = v; minEl = collection[i]; }
+      }
+      return minEl;
+    }
+
+    function validateMember(m) {
+      const errors = [];
+      if (m.name.trim() === '') errors.push('Name is required');
+      if (m.email.trim() === '') errors.push('Email is required');
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email)) errors.push('Email format is invalid');
+      if (m.points_balance < 0) errors.push('Points balance cannot be negative');
+      if (!['Bronze', 'Silver', 'Gold', 'Platinum'].includes(m.tier)) errors.push('Tier must be Bronze, Silver, Gold, or Platinum');
+      return { valid: errors.length === 0, errors };
+    }
+
+    function validateMenuItem(i) {
+      const errors = [];
+      if (i.name.trim() === '') errors.push('Name is required');
+      if (i.price <= 0) errors.push('Price must be greater than 0');
+      if (!['Starter', 'Main', 'Dessert', 'Drink', 'Side'].includes(i.category)) errors.push('Invalid category');
+      return { valid: errors.length === 0, errors };
+    }
+
+    function validateVisit(visit, locations, orderLines) {
+      const errors = [];
+      const today = new Date(); today.setHours(23, 59, 59, 999);
+      if (visit.visit_date.getTime() > today.getTime()) errors.push('Visit date cannot be in the future');
+      const loc = locations.find(l => l.id === visit.location_id);
+      if (!loc || !loc.is_active) errors.push('Location does not exist or is not active');
+      const lines = orderLines.filter(ol => ol.visit_id === visit.id);
+      if (lines.length === 0) errors.push('Visit must have at least one order line');
+      return { valid: errors.length === 0, errors };
+    }
+
+    function validateLocation(l) {
+      const errors = [];
+      if (l.name.trim() === '') errors.push('Name is required');
+      if (!['Colombia', 'United States'].includes(l.country)) errors.push('Country must be Colombia or United States');
+      return { valid: errors.length === 0, errors };
+    }
+
+    function validateOrderLine(ol) {
+      const errors = [];
+      if (ol.quantity < 1) errors.push('Quantity must be at least 1');
+      if (ol.unit_price <= 0) errors.push('Unit price must be greater than 0');
+      return { valid: errors.length === 0, errors };
+    }
+
+    function mapToObj(map) {
+      return Object.fromEntries(map);
+    }
+
+
+    const output = document.getElementById('output');
+
+    function log(label, data) {
+      const header = `// ${label}`;
+      const body = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+      output.textContent = header + '\n' + body;
+    }
+
+    const tests = {
+
+
+      filterByGold() {
+        const r = filterBy(sampleMembers, m => m.tier === 'Gold');
+        log('filterBy (Gold)', r.map(m => ({ id: m.id, name: m.name, tier: m.tier })));
+      },
+      filterByAvailable() {
+        const r = filterBy(sampleMenuItems, i => i.is_available);
+        log('filterBy (available items)', r.map(i => ({ id: i.id, name: i.name })));
+      },
+      sortByPoints() {
+        const r = sortBy(sampleMembers, m => m.points_balance, 'desc');
+        log('sortBy points (desc)', r.map(m => ({ name: m.name, points: m.points_balance })));
+      },
+      sortByPrice() {
+        const r = sortBy(sampleMenuItems, i => i.price, 'asc');
+        log('sortBy price (asc)', r.map(i => ({ name: i.name, price: i.price })));
+      },
+      groupByCategory() {
+        const map = groupBy(sampleMenuItems, i => i.category);
+        const obj = {};
+        for (const [k, v] of map) obj[k] = v.map(i => i.name);
+        log('groupBy (category)', obj);
+      },
+      groupByCountry() {
+        const map = groupBy(sampleLocations, l => l.country);
+        const obj = {};
+        for (const [k, v] of map) obj[k] = v.map(l => l.name);
+        log('groupBy (country)', obj);
+      },
+
+
+      linearSearchFound() {
+        const idx = linearSearch(sampleMembers, m => m.name === 'Ana María López');
+        log('linearSearch("Ana María López")', `Index: ${idx}\nMember: ${JSON.stringify(sampleMembers[idx], null, 2)}`);
+      },
+      linearSearchMissing() {
+        const idx = linearSearch(sampleMembers, m => m.name === 'Nobody');
+        log('linearSearch("Nobody")', `Index: ${idx}  (not found)`);
+      },
+      binarySearchFound() {
+        const sorted = sortBy(sampleMembers, m => m.id);
+        const idx = binarySearch(sorted, 3, m => m.id);
+        log('binarySearch(id=3)', `Index: ${idx}\nMember: ${JSON.stringify(sorted[idx], null, 2)}`);
+      },
+      binarySearchMissing() {
+        const sorted = sortBy(sampleMembers, m => m.id);
+        const idx = binarySearch(sorted, 99, m => m.id);
+        log('binarySearch(id=99)', `Index: ${idx}  (not found)`);
+      },
+
+
+      reportTier() {
+        const map = countByKey(sampleMembers, m => m.tier);
+        log('Members per tier', mapToObj(map));
+      },
+      reportVisits() {
+        const map = countByKey(sampleVisits, v => v.location_id);
+        log('Visits per location', mapToObj(map));
+      },
+      reportAvgSpend() {
+        const avg = averageValues(sampleVisits, v => v.total_amount);
+        log('Average spend per visit', avg !== null ? `$${avg.toFixed(2)}` : 'N/A');
+      },
+      reportMonthlyPoints() {
+        const map = new Map();
+        for (const v of sampleVisits) {
+          const key = v.visit_date.getFullYear() + '-' + String(v.visit_date.getMonth() + 1).padStart(2, '0');
+          map.set(key, (map.get(key) ?? 0) + v.points_earned);
+        }
+        log('Monthly points earned', mapToObj(map));
+      },
+      reportPopular() {
+        const menuMap = new Map(sampleMenuItems.map(i => [i.id, i]));
+        const qtyMap = new Map();
+        for (const ol of sampleOrderLines) {
+          qtyMap.set(ol.menu_item_id, (qtyMap.get(ol.menu_item_id) ?? 0) + ol.quantity);
+        }
+        const result = [];
+        for (const [id, qty] of qtyMap) {
+          const item = menuMap.get(id);
+          if (item) result.push({ name: item.name, totalQuantity: qty });
+        }
+        result.sort((a, b) => b.totalQuantity - a.totalQuantity);
+        log('Popular items (sorted by quantity)', result);
+      },
+      reportRevenue() {
+        const map = new Map();
+        for (const v of sampleVisits) {
+          map.set(v.location_id, (map.get(v.location_id) ?? 0) + v.total_amount);
+        }
+        log('Revenue per location', mapToObj(map));
+      },
+
+
+      validateMemberValid() {
+        log('validateMember (valid)', validateMember(sampleMembers[0]));
+      },
+      validateMemberInvalid() {
+        log('validateMember (invalid)', validateMember({ id: 99, name: '', email: 'bad', phone: '', join_date: new Date(), points_balance: -5, tier: 'Diamond' }));
+      },
+      validateItemValid() {
+        log('validateMenuItem (valid)', validateMenuItem(sampleMenuItems[0]));
+      },
+      validateItemInvalid() {
+        log('validateMenuItem (invalid)', validateMenuItem({ id: 99, name: '', category: 'Other', price: 0, is_available: true }));
+      },
+      validateVisitValid() {
+        log('validateVisit (valid)', validateVisit(sampleVisits[0], sampleLocations, sampleOrderLines));
+      },
+      validateVisitInvalid() {
+        log('validateVisit (invalid)', validateVisit(
+          { id: 99, member_id: null, location_id: 999, visit_date: new Date('2099-01-01'), total_amount: 10, points_earned: 0 },
+          sampleLocations, sampleOrderLines));
+      },
+      validateLocationValid() {
+        log('validateLocation (valid)', validateLocation(sampleLocations[0]));
+      },
+      validateLocationInvalid() {
+        log('validateLocation (invalid)', validateLocation({ id: 99, name: '', address: '', city: '', state: '', country: 'Canada', opening_date: new Date(), is_active: true }));
+      },
+      validateLineValid() {
+        log('validateOrderLine (valid)', validateOrderLine(sampleOrderLines[0]));
+      },
+      validateLineInvalid() {
+        log('validateOrderLine (invalid)', validateOrderLine({ id: 99, visit_id: 1, menu_item_id: 1, quantity: 0, unit_price: -2 }));
+      },
+    };
+
+
+    document.querySelectorAll('[data-test]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.test;
+        if (tests[key]) tests[key]();
+      });
+    });
+  </script>
+</body>
+</html>

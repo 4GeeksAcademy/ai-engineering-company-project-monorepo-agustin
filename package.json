@@ -1,6 +1,14 @@
 {
+  "name": "brasaland-domain-models",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brasaland domain models and utilities — TypeScript implementation",
+  "scripts": {
+    "typecheck": "npx tsc --noEmit",
+    "demo": "npx tsx src/demo.ts"
+  },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "typescript": "^5.5.0",
+    "tsx": "^4.19.0"
   }
 }
