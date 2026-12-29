@@ -4,19 +4,21 @@
 
 The project will use the following stack:
 
-- Frontend: React with TypeScript
-- Backend: Node.js with Express
-- Database: MongoDB
-- Authentication: JWT-based
+- **Backend:** Python with FastAPI (async by default, Pydantic validation, auto-generated OpenAPI docs)
+- **Database:** MongoDB with Beanie ODM (Pydantic-level document validation + async support via Motor)
+- **Frontend:** React with TypeScript (Next.js)
+- **Architecture pattern:** Modular Monolith — a single FastAPI deployable with loosely coupled business-domain modules
+- **Authentication:** JWT-based (to be added per-module as needed)
 
 ## Architectural Decisions
 
-- **Centralized API:** Use a Node.js/Express backend as the central entry point for Brasaland applications and integrations, rather than starting with multiple independent backend services.
-- **MVC backend structure:** Separate data access/models, request handling/controllers, and routes to keep backend responsibilities organized.
+- **Centralized API:** Use a **Python FastAPI** backend as the central entry point for Brasaland applications and integrations. This follows the approved architecture proposal (`docs/ARCHITECTURE_PROPOSAL.md`). FastAPI's async support handles concurrent POS data ingestion and dashboard queries efficiently from a single process.
+- **Modular Monolith:** Organise code into business-domain modules inside the same FastAPI app (one module per department). Modules communicate through explicit interfaces, not direct imports. Each module owns its models, schemas, routes, and business logic — as if it were a microservice, but running inside the same deployable.
+- **OpenAPI-driven contracts:** FastAPI auto-generates `openapi.json`. Frontend TypeScript types are generated from it via `openapi-typescript`, keeping frontend and backend in sync at build time.
 - **Component-based frontend:** Build the React UI from reusable components and use hooks for state and lifecycle-related behavior.
 - **Typed frontend:** Use TypeScript in the frontend to make component and API data contracts clearer and reduce type-related errors.
 - **JWT authentication:** Protect routes and API operations with token-based authentication. Authorization rules should restrict access according to user role and business function.
-- **MongoDB persistence:** Use MongoDB as the selected database. Define and validate schemas for core entities and document relationships and data ownership clearly.
+- **MongoDB + Beanie ODM:** MongoDB is the selected database. Beanie provides Pydantic-level schema validation and async document operations via Motor. Documents are designed around query patterns — embed when data is read together, reference when it changes independently.
 
 ## Technical Constraints
 
