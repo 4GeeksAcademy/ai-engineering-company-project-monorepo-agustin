@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // ── Proxy ───────────────────────────────────────────────────────────────
+  // Forward /api/* requests to the Python backend (port 8000).
+  // This lets the frontend call itself on the same origin, avoiding CORS
+  // issues and the "localhost vs Codespaces" problem entirely.
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "http://localhost:8000/api/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
