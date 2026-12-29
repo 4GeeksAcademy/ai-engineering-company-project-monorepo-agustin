@@ -1,10 +1,11 @@
 import type { AnalysisResponse } from "@/types/api";
 
-/** Base URL of the Brasaland Incident Analyzer API. */
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-
 /**
  * Upload a CSV file for incident analysis.
+ *
+ * Uses a relative URL so the request goes through Next.js's built-in proxy
+ * (configured in next.config.ts), which forwards it to the Python backend.
+ * This avoids CORS issues and works from any host (localhost, Codespaces, etc.).
  *
  * @param file - The CSV file to analyse.
  * @returns The structured analysis result.
@@ -16,7 +17,7 @@ export async function uploadIncidentCsv(
   const formData = new FormData();
   formData.append("file", file);
 
-  const res = await fetch(`${API_BASE}/api/incidents/analyze`, {
+  const res = await fetch("/api/incidents/analyze", {
     method: "POST",
     body: formData,
   });
@@ -42,7 +43,7 @@ export async function uploadIncidentCsv(
  * Returns the filename that was used for the download.
  */
 export async function downloadResultsCsv(): Promise<string> {
-  const res = await fetch(`${API_BASE}/api/incidents/results/export`);
+  const res = await fetch("/api/incidents/results/export");
 
   if (!res.ok) {
     let detail = `Server returned ${res.status}`;
